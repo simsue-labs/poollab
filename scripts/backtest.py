@@ -104,19 +104,20 @@ def main() -> int:
     uni = json.load(open(os.path.join(DATA, "universe.json"), encoding="utf-8"))
     meta = {p["address"]: p for p in uni["today"] + uni["window"]}
     results = []
-    skipped = 0
+    skipped_short = 0
+    skipped_stable = 0
     for name in sorted(os.listdir(os.path.join(DATA, "ohlcv"))):
         if not name.endswith(".json"):
             continue
         blk = json.load(open(os.path.join(DATA, "ohlcv", name), encoding="utf-8"))
         rows = blk["ohlcv"]
         if len(rows) < MIN_CANDLES:
-            skipped += 1
+            skipped_short += 1
             continue
         addr = blk["address"]
         nm = (meta.get(addr) or {}).get("name") or ""
         if is_stable_pair(nm):
-            skipped += 1
+            skipped_stable += 1
             continue
         with_cost = backtest(rows, FEE_BPS + SLIP_BPS)
         no_cost = backtest(rows, 0)
@@ -149,10 +150,11 @@ def main() -> int:
         "fee_bps": FEE_BPS, "slip_bps": SLIP_BPS,
         "rule": f"long when EMA{FAST}>EMA{SLOW} and {MOM}h momentum>0; exit when EMA{FAST}<EMA{SLOW}",
     }
-    out = {"generated_at_utc": uni["fetched_at_utc"], "agg": agg, "skipped_short": skipped, "results": results}
+    out = {"generated_at_utc": uni["fetched_at_utc"], "agg": agg, "skipped_short": skipped_short,
+           "skipped_stable": skipped_stable, "results": results}
     json.dump(out, open(os.path.join(DATA, "results.json"), "w", encoding="utf-8"), indent=1)
     print(json.dumps(agg, indent=1, default=float))
-    print(f"pools in file: {len(results)} (skipped {skipped} with <{MIN_CANDLES} candles)")
+    print(f"pools in file: {len(results)} (short: {skipped_short}, stable/stable: {skipped_stable})")
     return 0
 
 
