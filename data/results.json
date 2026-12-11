@@ -14,7 +14,8 @@
   "slip_bps": 30,
   "rule": "long when EMA12>EMA48 and 6h momentum>0; exit when EMA12<EMA48"
  },
- "skipped_short": 30,
+ "skipped_short": 19,
+ "skipped_stable": 11,
  "results": [
   {
    "address": "13MEx6gjRadJNUdmToaGSzgeWHLH7FzScUQS9Mc5nYF5",
