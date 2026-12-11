@@ -27,6 +27,13 @@ FEE_BPS = 25
 SLIP_BPS = 30
 FAST, SLOW, MOM = 12, 48, 6
 MIN_CANDLES = 200
+STABLE = {"USDT", "USDC", "PYUSD", "DAI", "USDS", "FDUSD", "USDG", "USD1", "USDE", "USDF"}
+
+
+def is_stable_pair(name: str) -> bool:
+    """A stablecoin/stablecoin pool has no market to trade; its 'returns' are peg noise."""
+    parts = [p.strip().split()[0].upper() if p.strip() else "" for p in (name or "").split("/")]
+    return len(parts) == 2 and all(p in STABLE for p in parts)
 
 
 def ema(vals: list[float], n: int) -> list[float]:
@@ -106,6 +113,10 @@ def main() -> int:
             skipped += 1
             continue
         addr = blk["address"]
+        nm = (meta.get(addr) or {}).get("name") or ""
+        if is_stable_pair(nm):
+            skipped += 1
+            continue
         with_cost = backtest(rows, FEE_BPS + SLIP_BPS)
         no_cost = backtest(rows, 0)
         p = meta.get(addr, {})
