@@ -2,7 +2,7 @@
 
 **Live report → https://simsue-labs.github.io/poollab/**
 
-One written trading rule, run across **41 Solana liquidity pools** on CoinGecko onchain
+One written trading rule, run across **33 Solana liquidity pools** on CoinGecko onchain
 candles — with the number most backtests leave out: what fees and slippage took.
 
 ![Pool Lab report](docs/screenshot.png)
@@ -28,13 +28,13 @@ tool's job is to make a rule *auditable*, not to sell a strategy.
 
 | metric | value |
 |---|---|
-| pools in sample (≥200 hourly candles) | 41 |
-| closed trades | 1,128 |
-| median return, after costs | **−22.7%** |
-| median buy & hold, same windows | −33.6% |
-| **median cost drag** | **+10.4 pp** |
-| pools where the rule beat holding | 22 / 41 |
-| median max drawdown | 25.5% |
+| pools in sample (≥200 hourly candles, stable/stable pairs excluded) | 33 |
+| closed trades | 478 |
+| median return, after costs | **−21.4%** |
+| median buy & hold, same windows | −39.0% |
+| **median cost drag** | **+9.5 pp** |
+| pools where the rule beat holding | 22 / 33 |
+| median max drawdown | 23.6% |
 
 Read plainly: this rule mostly means *holding less of a falling market*, and the fee bill is
 a certainty while the edge is not. That is the trade-off a pool picker should see before
