@@ -9,7 +9,7 @@ candles — with the number most backtests leave out: what fees and slippage too
 
 ![Every pool, worst to best, with the cost-drag column](docs/screenshot-table.png)
 
-The 30-second walkthrough: [docs/poollab-demo.mp4](docs/poollab-demo.mp4)
+The 30-second walkthrough: [YouTube — 31s](https://youtu.be/Jj2FBNX6weU) · same file in the repo: [docs/poollab-demo.mp4](docs/poollab-demo.mp4)
 
 ## What it answers
 
