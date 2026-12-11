@@ -5,7 +5,11 @@
 One written trading rule, run across **30 Solana liquidity pools** on CoinGecko onchain
 candles — with the number most backtests leave out: what fees and slippage took.
 
-![Pool Lab report](docs/screenshot.png)
+![Pool Lab report — cards and the rule in force](docs/screenshot.png)
+
+![Every pool, worst to best, with the cost-drag column](docs/screenshot-table.png)
+
+The 30-second walkthrough: [docs/poollab-demo.mp4](docs/poollab-demo.mp4)
 
 ## What it answers
 
