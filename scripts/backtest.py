@@ -27,7 +27,8 @@ FEE_BPS = 25
 SLIP_BPS = 30
 FAST, SLOW, MOM = 12, 48, 6
 MIN_CANDLES = 200
-STABLE = {"USDT", "USDC", "PYUSD", "DAI", "USDS", "FDUSD", "USDG", "USD1", "USDE", "USDF"}
+STABLE = {"USDT", "USDC", "PYUSD", "DAI", "USDS", "FDUSD", "USDG", "USD1", "USDE", "USDF",
+           "EURC", "CASH", "EUR", "USD", "RLUSD", "USDY", "AUSD", "USDR"}
 
 
 def is_stable_pair(name: str) -> bool:
