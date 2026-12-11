@@ -19,12 +19,17 @@ import backtest as bt  # noqa: E402
 
 
 def recompute() -> dict:
+    uni = json.load(open(os.path.join(DATA, "universe.json"), encoding="utf-8"))
+    meta = {p["address"]: p for p in uni["today"] + uni["window"]}
     results = []
     for name in sorted(os.listdir(os.path.join(DATA, "ohlcv"))):
         if not name.endswith(".json"):
             continue
         blk = json.load(open(os.path.join(DATA, "ohlcv", name), encoding="utf-8"))
         if len(blk["ohlcv"]) < bt.MIN_CANDLES:
+            continue
+        nm = (meta.get(blk["address"]) or {}).get("name") or ""
+        if bt.is_stable_pair(nm):
             continue
         res = bt.backtest(blk["ohlcv"], bt.FEE_BPS + bt.SLIP_BPS)
         results.append(res)
