@@ -43,15 +43,13 @@ def main() -> int:
     for r in rows:
         w = r["with_cost"]
         pf = w["profit_factor"]
-        trs.append(
+        base = (
             "<tr>"
-            f"<td class='n'>{r['name']}</td>"
+            f"<td class='n'>{r['name']}<small>·{r['address'][:4]}</small></td>"
             f"<td>{usd(r['vol_h24'])}</td>"
             f"<td class='n'>{w['trades']}</td>"
             f"<td class='n'>{pct(w['win_rate'],0)}</td>"
-            f"<td class='n'>{pf:.2f}</td>" if pf else f"<td class='n'>–</td>"
-        )
-        trs[-1] += (
+            f"<td class='n'>{(f'{pf:.2f}' if pf else '–')}</td>"
             f"<td class='n'>{pct(w['expectancy'],2)}</td>"
             f"<td class='n {'neg' if w['return']<0 else 'pos'}'>{pct(w['return'])}</td>"
             f"<td class='n'>{pct(w['buy_hold'])}</td>"
@@ -60,8 +58,10 @@ def main() -> int:
             f"<td>{bar(r['cost_drag'], max_abs, '#c2410c')}</td>"
             "</tr>"
         )
+        trs.append(base)
 
     gen = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    sh, st = d.get("skipped_short", 0), d.get("skipped_stable", 0)
     html = f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -83,6 +83,7 @@ th,td{{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;whi
 th{{background:#f3f4f6;font-weight:600;font-size:12px;color:#374151;position:sticky;top:0}}
 td.n,th:first-child{{text-align:left}}
 td:first-child{{font-weight:600}}
+td small{{color:#9ca3af;font-weight:400;font-size:11px;margin-left:3px}}
 tr:last-child td{{border-bottom:0}}
 .neg{{color:#b91c1c}} .pos{{color:#047857}}
 .bar{{display:inline-block;width:80px;height:8px;background:#f3f4f6;border-radius:4px;overflow:hidden;vertical-align:middle}}
@@ -115,7 +116,7 @@ footer{{max-width:1180px;margin:0 auto;padding:0 24px 60px;color:var(--mut);font
   <h2>What this says</h2>
   <p class="note">The median pool loses money on this rule <i>after</i> costs while the median buy-and-hold result is worse still — the rule is mostly a way to hold less of a falling market, not a way to make money. The cost line is the honest part: the same trades, priced at zero fees, would be <b>{pct(agg['median_cost_drag'])}</b> better at the median. A Solana trader churning {agg['total_trades']:,} trades across {agg['tradable']} pools over five weeks pays that as a certainty, while the edge is a maybe — which is exactly the trade-off a pool picker needs to see before sizing anything.</p>
   <h2>Method &amp; limits</h2>
-  <p class="note">Candles: CoinGecko Onchain API (GeckoTerminal v2) <code>/networks/solana/pools/{{address}}/ohlcv/hour</code>, 1,000 hourly candles per pool (≈41 days), USD currency. Universe: pools from the same public list endpoint, filtered to those created before 2026-11-01 so each has at least five weeks of history; 19 pools fetched had fewer than 200 candles and are excluded (the file keeps their count). Every figure is recomputed from the committed snapshot by <code>python3 scripts/verify.py</code>; nothing is typed by hand. Limits, stated plainly: hourly candles only, no intra-hour fills, no liquidity-depth model beyond a flat slippage assumption, and pools that died before they reached 200 candles are not in the sample.</p>
+  <p class="note">Candles: CoinGecko Onchain API (GeckoTerminal v2) <code>/networks/solana/pools/{{address}}/ohlcv/hour</code>, 1,000 hourly candles per pool (≈41 days), USD currency. Universe: pools from the same public list endpoint, filtered to those created before 2026-11-01 so each has at least five weeks of history; {sh} {sh} pools fetched had fewer than 200 candles and {st} were stable/stable pairs with no market to trade; both are excluded and their counts are kept in data/results.json. Every figure is recomputed from the committed snapshot by <code>python3 scripts/verify.py</code>; nothing is typed by hand. Limits, stated plainly: hourly candles only, no intra-hour fills, no liquidity-depth model beyond a flat slippage assumption, and pools that died before they reached 200 candles are not in the sample.</p>
 </main>
 <footer>Onchain pool data by CoinGecko API (GeckoTerminal v2). Not investment advice. Built for the Long Tail hackathon, Trading &amp; Financial Markets track.</footer>
 </body></html>
