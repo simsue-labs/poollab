@@ -32,7 +32,7 @@ footer{max-width:1180px;margin:0 auto;padding:0 24px 60px;color:var(--mut);font-
 </style></head><body>
 <header>
   <h1>Pool Lab</h1>
-  <p class="sub">One written rule, run on <b>30 Solana pools</b> with CoinGecko onchain candles — and the number most backtests hide: what fees and slippage took away. Data snapshot 2026-12-11T13:01:33Z, rendered 2026-12-11 13:22 UTC.</p>
+  <p class="sub">One written rule, run on <b>30 Solana pools</b> with CoinGecko onchain candles — and the number most backtests hide: what fees and slippage took away. Data snapshot 2026-12-11T13:01:33Z, rendered 2026-12-11 14:05 UTC.</p>
 </header>
 <section class="cards">
   <div class="card"><b>-20.9%</b><span>median return, after costs</span></div>
@@ -52,7 +52,7 @@ footer{max-width:1180px;margin:0 auto;padding:0 24px 60px;color:var(--mut);font-
   <h2>What this says</h2>
   <p class="note">The median pool loses money on this rule <i>after</i> costs while the median buy-and-hold result is worse still — the rule is mostly a way to hold less of a falling market, not a way to make money. The cost line is the honest part: the same trades, priced at zero fees, would be <b>9.5%</b> better at the median. A Solana trader churning 319 trades across 30 pools over five weeks pays that as a certainty, while the edge is a maybe — which is exactly the trade-off a pool picker needs to see before sizing anything.</p>
   <h2>Method &amp; limits</h2>
-  <p class="note">Candles: CoinGecko Onchain API (GeckoTerminal v2) <code>/networks/solana/pools/{address}/ohlcv/hour</code>, 1,000 hourly candles per pool (≈41 days), USD currency. Universe: pools from the same public list endpoint, filtered to those created before 2026-11-01 so each has at least five weeks of history; 19 pools fetched had fewer than 200 candles and are excluded (the file keeps their count). Every figure is recomputed from the committed snapshot by <code>python3 scripts/verify.py</code>; nothing is typed by hand. Limits, stated plainly: hourly candles only, no intra-hour fills, no liquidity-depth model beyond a flat slippage assumption, and pools that died before they reached 200 candles are not in the sample.</p>
+  <p class="note">Candles: CoinGecko Onchain API (GeckoTerminal v2) <code>/networks/solana/pools/{address}/ohlcv/hour</code>, 1,000 hourly candles per pool (≈41 days), USD currency. Universe: pools from the same public list endpoint, filtered to those created before 2026-11-01 so each has at least five weeks of history; 19 19 pools fetched had fewer than 200 candles and 11 were stable/stable pairs with no market to trade; both are excluded and their counts are kept in data/results.json. Every figure is recomputed from the committed snapshot by <code>python3 scripts/verify.py</code>; nothing is typed by hand. Limits, stated plainly: hourly candles only, no intra-hour fills, no liquidity-depth model beyond a flat slippage assumption, and pools that died before they reached 200 candles are not in the sample.</p>
 </main>
 <footer>Onchain pool data by CoinGecko API (GeckoTerminal v2). Not investment advice. Built for the Long Tail hackathon, Trading &amp; Financial Markets track.</footer>
 </body></html>
